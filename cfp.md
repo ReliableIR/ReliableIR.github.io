@@ -3,21 +3,22 @@
 
 # Call for Papers
 
-Retrieval systems are becoming agents: they plan queries, call tools, read and discard evidence, and decide when an answer is sufficiently supported to be returned. Each of these decisions consumes budget (tokens, tool calls, latency), and each is a point at which reliability can be lost. TRACE invites work on **how reliable retrieval agents are at the budgets at which they are actually deployed, and how the IR community should measure it**.
+Retrieval agents write their own queries, search several sources, and decide when they have enough evidence to answer. Each extra search costs time and money, and stopping too early can make the answer wrong. ReliableIR invites work on **how reliable retrieval agents are under real limits on cost, and how to measure it**.
 
 {% include status_banner.html %}
 
 ## Topics
 
-We welcome contributions on topics including, but not limited to:
+We welcome submissions on topics including, but not limited to:
 
-- **Reliability at deployed budgets**: calibration, abstention, and answer quality as a function of token, tool-call, and latency budgets.
-- **Evidence and abstention**: reasoning over incomplete, conflicting, or adversarial evidence; deciding when to answer and when to abstain.
-- **Agent-specific failures**: prompt injection through retrieved content, corpus poisoning, reward hacking, and overconfident synthesis.
-- **Allocating effort**: stopping rules, adaptive retrieval, and cost–quality–risk trade-offs for search and reasoning.
-- **Measurement**: test collections, metrics, and judging protocols, including LLM-based judges, for measuring calibration and abstention as a function of budget, reproducibly.
+- Agentic search, multi-step retrieval, and retrieval-augmented generation (RAG)
+- Retrieval and inference budgets, adaptive computation, and stopping policies
+- Evidence selection, verification, source attribution, and conflicting evidence
+- Uncertainty estimation, calibration, and selective answering
+- Robustness to misleading evidence, corpus poisoning, and prompt injection
+- Test collections, evaluation metrics, and human or LLM-based judging
 
-Much work on RAG, agents, and LLM evaluation can be connected to this theme. Because the connection is often tenuous, submissions will be evaluated in part on how clearly they articulate it, as well as on technical soundness and potential to generate discussion.
+We especially welcome studies that evaluate the same system under different resource limits.
 
 ## Important Dates
 
@@ -25,9 +26,8 @@ Much work on RAG, agents, and LLM evaluation can be connected to this theme. Bec
 
 ## Tracks
 
-- **Research papers** (5–8 pages): new work.
-- **Short and position papers** (2–4 pages): early results, position statements, or extended abstracts of recently published work.
-- **Failure traces**: a short description of one agent failure, with five parts: the question, the agent's actions, the retrieved evidence, the incorrect output, and a possible reason for the failure. Traces are accepted on a rolling basis without formal review and are used as material for the Failure Clinic.{% if site.edition.status == "proposal" %} The submission form and template will be posted once the workshop is accepted.{% endif %}
+- **Research papers** (4–8 pages): original research, methods, benchmarks, or empirical studies.
+- **Short and position papers** (2–4 pages): early results, negative results, open research problems, or extended abstracts of published work.
 
 ## Submission Requirements
 
@@ -41,7 +41,7 @@ Page limits exclude references. Reviewing is **double-blind** for all reviewed t
 
 The workshop is **non-archival**, so that authors may later publish extended versions at archival venues. Preprints on arXiv and other non-archival venues are welcome. Papers under review at other venues may be submitted concurrently, subject to ACM SIGIR policies.
 
-Every accepted paper will have a poster presentation, and up to six papers will be selected for five-minute lightning talks. Accepted papers, lightning-talk slides, and, optionally, poster thumbnails will be posted on the [Papers]({{ site.baseurl }}/papers) page after author notification.
+Accepted papers are presented as a 10-minute talk or a poster, based on the reviews and the available time. We expect four talks and 8 to 11 posters. Both research and short papers can be chosen for either format. With the authors' permission, accepted papers and slides will be posted on the [Papers]({{ site.baseurl }}/papers) page after author notification.
 
 At least one author of each accepted paper must register for the workshop. Presentations are in person by default. Authors who cannot travel because of visa or funding constraints may have their poster or talk presented by a co-author or an organizer.
 
@@ -49,6 +49,12 @@ Submission site: {% if site.edition.submission_url != "" %}**[{{ site.edition.su
 
 ## Program Committee
 
-Reviewing is handled by a [program committee]({{ site.baseurl }}/organizers#program-committee) drawn from academia and industry. Organizers do not serve on the program committee, and organizers will not handle any submission with which they have a conflict.
+Reviewing is handled by a [program committee]({{ site.baseurl }}/organizers#program-committee) from academia and industry. Papers are judged on technical soundness, relevance, and contribution.
+
+We follow ACM and SIGIR policies on authorship, conflicts of interest, and AI use. Organizers and reviewers declare their conflicts and take no part in reviewing or deciding on those papers. A paper by an organizer is handled by an organizer without a conflict and by independent reviewers. If no organizer is free of conflict, we will appoint an external chair.
+
+## Attending
+
+Attendance is open to all registered workshop participants, subject to room size. You do not need to submit a paper to attend. We especially welcome PhD students and early-career researchers.
 
 {% include contact.md %}

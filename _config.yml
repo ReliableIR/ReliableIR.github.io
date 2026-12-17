@@ -4,13 +4,13 @@
 # =============================================================================
 
 # The root site always shows the latest edition. Past editions are archived
-# in their own repositories, served at https://trace-workshop.github.io/sigirYYYY
-url: "https://trace-workshop.github.io"
+# in their own repositories, served at https://reliableir.github.io/sigirYYYY
+url: "https://reliableir.github.io"
 baseurl: ""
-url-pretty: "trace-workshop.github.io"
+url-pretty: "reliableir.github.io"
 
-title: TRACE @ SIGIR 2027
-description: "The First Workshop on Trustworthy Retrieval Agents under Cost and Evidence Constraints"
+title: ReliableIR @ SIGIR 2027
+description: "The First Workshop on Reliable Information Retrieval in the Age of AI Agents"
 
 edition:
   number: 1
@@ -30,9 +30,9 @@ edition:
   # One address, or several separated by commas.
   contact_email: "mdelias.hossain@ucf.edu, sroydip1@umbc.edu"
   # Above 0 shows "Further organizers will be announced." Set to 0 when the team is complete.
-  open_organizer_slots: 2
+  open_organizer_slots: 0
   # Above 0 shows "Further panelists will be announced." on the home and Speakers pages.
-  open_speaker_slots: 2
+  open_speaker_slots: 1
   dates:
     - label: "Call for papers opens"
       date: "March 1, 2027"
@@ -42,8 +42,6 @@ edition:
       date: "May 17, 2027 (AoE)"
     - label: "Final program and keynote titles"
       date: "June 15, 2027"
-    - label: "Failure traces"
-      date: "accepted on a rolling basis until the workshop"
 
 defaults:
   - scope:
@@ -54,8 +52,8 @@ defaults:
   - scope:
       path: "*.md" # top-level workshop pages
     values:
-      title: TRACE
-      subtitle: "The First Workshop on Trustworthy Retrieval Agents under Cost and Evidence Constraints"
+      title: ReliableIR
+      subtitle: "The First Workshop on Reliable Information Retrieval in the Age of AI Agents"
       use-site-title: true
 
 # =============================================================================
@@ -81,7 +79,7 @@ footer-text-col: "#595959"
 footer-link-col: "#404040"
 
 author:
-  name: Organizers of the TRACE Workshop
+  name: Organizers of the ReliableIR Workshop
 
 # Footer icons; keys are defined in _data/SocialNetworks.yml, e.g.
 #   social-network-links:

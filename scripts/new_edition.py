@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Start next year's TRACE edition.
+"""Start next year's ReliableIR edition.
 
-The root site (https://trace-workshop.github.io/) always shows the latest
+The root site (https://reliableir.github.io/) always shows the latest
 edition. Starting a new year does two things:
 
   1. ARCHIVE: copies this site to ../sigirYYYY (the outgoing year), sets its
      base URL to /sigirYYYY and its status to "past". You push that folder to
-     a new repository trace-workshop/sigirYYYY, so the old edition stays
-     online at https://trace-workshop.github.io/sigirYYYY.
+     a new repository ReliableIR/sigirYYYY, so the old edition stays
+     online at https://reliableir.github.io/sigirYYYY.
   2. RESET IN PLACE: rewrites this site for the new year: edition number + 1,
      all dates "TBD", status "proposal", the outgoing year added to Past
      Editions, and speakers, accepted papers, program committee and news
@@ -35,7 +35,7 @@ ORDINALS = {1: "First", 2: "Second", 3: "Third", 4: "Fourth", 5: "Fifth",
 
 START = "# >>> EDITION SETTINGS"
 END = "# <<< END OF EDITION SETTINGS"
-SITE = "https://trace-workshop.github.io"
+SITE = "https://reliableir.github.io"
 
 SKIP = {".git", "_site", ".jekyll-cache", ".sass-cache", "vendor", ".bundle",
         "Gemfile.lock", ".jekyll-metadata", ".superpowers", ".playwright-mcp"}
@@ -63,8 +63,8 @@ def set_field(text: str, key: str, value: str) -> str:
 
 
 def edition_block(year: int, number: int, contact_email: str, labels: list[str]) -> str:
-    title_long = (f"The {ordinal(number)} Workshop on Trustworthy Retrieval Agents "
-                  "under Cost and Evidence Constraints")
+    title_long = (f"The {ordinal(number)} Workshop on Reliable Information Retrieval "
+                  "in the Age of AI Agents")
     dates = "\n".join(f'    - label: "{l}"\n      date: "TBD"' for l in labels)
     return f'''{START}: everything that changes from one year to the next.
 # scripts/new_edition.py rewrites this block when it creates the next edition.
@@ -74,9 +74,9 @@ def edition_block(year: int, number: int, contact_email: str, labels: list[str])
 # in their own repositories, served at {SITE}/sigirYYYY
 url: "{SITE}"
 baseurl: ""
-url-pretty: "trace-workshop.github.io"
+url-pretty: "reliableir.github.io"
 
-title: TRACE @ SIGIR {year}
+title: ReliableIR @ SIGIR {year}
 description: "{title_long}"
 
 edition:
@@ -112,7 +112,7 @@ defaults:
   - scope:
       path: "*.md" # top-level workshop pages
     values:
-      title: TRACE
+      title: ReliableIR
       subtitle: "{title_long}"
       use-site-title: true
 
@@ -158,7 +158,7 @@ def main() -> None:
     # 1) archive the outgoing edition under /sigirYYYY
     shutil.copytree(src, archive, ignore=lambda d, names: [n for n in names if n in SKIP])
     a_cfg = set_field(cfg, "baseurl", f"/sigir{old_year}")
-    a_cfg = set_field(a_cfg, "url-pretty", f"trace-workshop.github.io/sigir{old_year}")
+    a_cfg = set_field(a_cfg, "url-pretty", f"reliableir.github.io/sigir{old_year}")
     a_cfg = set_field(a_cfg, "status", "past")
     (archive / "_config.yml").write_text(a_cfg)
 
@@ -171,7 +171,7 @@ def main() -> None:
     entries = [l for l in past.read_text().splitlines() if l.strip() and l.strip() != "[]"]
     header = [l for l in entries if l.startswith("#")]
     body = [l for l in entries if not l.startswith("#")]
-    new_entry = [f'- name: "TRACE @ {old_conf} ({ordinal(old_number)} edition)"',
+    new_entry = [f'- name: "ReliableIR @ {old_conf} ({ordinal(old_number)} edition)"',
                  f'  url: "{SITE}/sigir{old_year}/"']
     past.write_text("\n".join(header + new_entry + body) + "\n")
 
@@ -182,7 +182,7 @@ def main() -> None:
         "program_committee.yml": "# Program committee (organizers do not serve on the PC).\n"
                                  "# - name: \"Jane Doe\"\n#   affiliation: \"Example University\"\n[]\n",
         "news.yml": "# News items, newest first. See last year's archive for the format.\n"
-                    f'- text: "TRACE returns for its {ordinal(old_number + 1).lower()} edition at ACM SIGIR {args.year}."\n',
+                    f'- text: "ReliableIR returns for its {ordinal(old_number + 1).lower()} edition at ACM SIGIR {args.year}."\n',
     }
     for name, text in resets.items():
         (src / "_data" / name).write_text(text)
@@ -191,7 +191,7 @@ def main() -> None:
     print(f"Reset {src.name} for SIGIR {args.year}")
     print(f"""
 Next steps (see MAINTAINING.md for the full checklist):
-  1. Create the GitHub repository trace-workshop/sigir{old_year}, push {archive},
+  1. Create the GitHub repository ReliableIR/sigir{old_year}, push {archive},
      and enable Pages. Check {SITE}/sigir{old_year}/ loads.
   2. In this repository, edit _config.yml: location, date, timezone, dates,
      conference_url, proposal_decision.

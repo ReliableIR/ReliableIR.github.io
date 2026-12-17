@@ -1,5 +1,5 @@
 <figure class="tf" aria-label="The same AI agent at two search budgets">
-  <figcaption class="sr-only">An AI agent is asked whether drug X is safe to take with drug Y, and searches for evidence one search at a time. Search 2 finds Source A, which says the drugs are safe together. Search 12 finds Source B, which reports a serious interaction. In real life the agent stops after 3 searches, because less budget means lower latency. It then says the drugs are safe to combine, fully confident and wrong. In benchmarks it stops after 20 searches, with no hard limit on latency. It then reports that the sources disagree, which is appropriately uncertain. Benchmarks let agents search a lot, but real systems can afford only a few searches. TRACE asks how reliable agents are under real limits.</figcaption>
+  <figcaption class="sr-only">An AI agent is asked whether drug X is safe to take with drug Y, and searches for evidence one search at a time. Search 2 finds Source A, which says the drugs are safe together. Search 12 finds Source B, which reports a serious interaction. In real life the agent stops after 3 searches, because less budget means lower latency. It then says the drugs are safe to combine, fully confident and wrong. In benchmarks it stops after 20 searches, with no hard limit on latency. It then reports that the sources disagree, which is appropriately uncertain. Benchmarks let agents search a lot, but real systems can afford only a few searches. ReliableIR asks how reliable agents are under real limits.</figcaption>
   <div aria-hidden="true">
     <p class="tf-q">“Is it safe to take drug X together with drug Y?”</p>
     <p class="tf-sub">An AI agent searches for evidence, one dot per search</p>
@@ -31,6 +31,6 @@
         <div class="verdict"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#0CA30C"/><path d="M4.5 8.2 L7 10.7 L11.5 5.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Appropriately uncertain: it reports the conflict</span></div>
       </div>
     </div>
-    <p class="tf-cap">Benchmarks let agents search a lot. Real systems can afford only a few searches. <b>TRACE asks: how reliable are agents under real limits?</b></p>
+    <p class="tf-cap">Benchmarks let agents search a lot. Real systems can afford only a few searches. <b>ReliableIR asks: how reliable are agents under real limits?</b></p>
   </div>
 </figure>

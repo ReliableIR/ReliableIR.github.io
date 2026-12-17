@@ -1,5 +1,8 @@
 # Supporting roles shown on the Organizers page.
 # name may list several people; leave affiliation empty if it is already in name.
-- role: "Failure Clinic trace collection"
-  name: "Martin Weiss (Mila) and Sourav Saha (University of Central Florida)"
-  affiliation: ""
+- role: "Publicity chair"
+  name: "Fatema Tuj Johora Faria"
+  affiliation: "Ahsanullah University of Science and Technology"
+- role: "Program support"
+  name: "Sourav Saha"
+  affiliation: "University of Central Florida"

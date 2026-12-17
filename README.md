@@ -1,8 +1,8 @@
-# TRACE @ SIGIR 2027
+# ReliableIR @ SIGIR 2027
 
-Website for **TRACE: The First Workshop on Trustworthy Retrieval Agents under Cost and Evidence Constraints**, ACM SIGIR 2027, San Jose, CA.
+Website for **ReliableIR: The First Workshop on Reliable Information Retrieval in the Age of AI Agents**, ACM SIGIR 2027, San Jose, CA.
 
-Live at: https://trace-workshop.github.io/ (repository `trace-workshop/trace-workshop.github.io`). Old links under `/sigir2027/` redirect to the same page at the root (see `404.html`).
+Live at: https://reliableir.github.io/ (repository `ReliableIR/ReliableIR.github.io`). The old address https://trace-workshop.github.io/ redirects here.
 
 Built with Jekyll on the [beautiful-jekyll](https://deanattali.com/beautiful-jekyll/) theme (MIT, see `LICENSE`), adapted from the MATH-AI 2026 workshop site layout. Yearly upkeep is described in **[MAINTAINING.md](MAINTAINING.md)**.
 
@@ -31,10 +31,10 @@ Internal links must start with `{{ site.baseurl }}`. It is empty today because t
 
 ## Publishing on GitHub Pages
 
-1. Create (once) a GitHub organization named `trace-workshop`.
-2. Create a public repository **`trace-workshop.github.io`** in it and push this folder to `main`.
+1. Create (once) a GitHub organization named `ReliableIR`.
+2. Create a public repository **`ReliableIR.github.io`** in it and push this folder to `main`.
 3. *Settings → Pages → Build and deployment → Source: Deploy from a branch*, branch `main`, folder `/ (root)`.
-4. The site is live at `https://trace-workshop.github.io/` within a few minutes.
+4. The site is live at `https://reliableir.github.io/` within a few minutes.
 
 ## Local preview
 

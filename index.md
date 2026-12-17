@@ -1,6 +1,6 @@
 ---
 css: ["/css/figures.css"]
-meta-title: "TRACE @ SIGIR 2027: Workshop on Trustworthy Retrieval Agents"
+meta-title: "ReliableIR @ SIGIR 2027: Workshop on Reliable Information Retrieval in the Age of AI Agents"
 ---
 
 {% include fig_budget.html %}
@@ -9,25 +9,27 @@ meta-title: "TRACE @ SIGIR 2027: Workshop on Trustworthy Retrieval Agents"
 
 ## Overview
 
-Retrieval systems are becoming agents: they plan queries, call tools, read and discard evidence, and decide when an answer is sufficiently supported to be returned. Each of these decisions consumes budget (tokens, tool calls, latency), and each is a point at which reliability can be lost.
+Search is changing. A classic retrieval system returns a ranked list of documents. A retrieval agent writes its own queries, searches several sources, reads what it finds, and writes an answer. Being able to do all this does not make the agent reliable. It may stop searching too early, miss evidence that contradicts what it found, or give an answer its sources do not support.
 
-Yet agentic search and retrieval-augmented generation (RAG) systems are still evaluated predominantly by answer quality at a single, generous operating point. Consider the agent in the figure above. With 20 searches, it finds two conflicting sources and correctly reports the disagreement. With 3 searches, it may find only one of them and state that source's claim with full confidence. Across many such questions, its accuracy may decline only modestly, while its *calibration* and its willingness to abstain collapse. A benchmark that reports one accuracy figure at the generous budget cannot detect this failure, yet it is the failure a cost-constrained deployment will encounter. We call the missing property **reliability under budget**.
+More searching usually helps, but each extra search costs time and money. The figure above shows the problem. With 20 searches, the agent finds two sources that disagree and reports the conflict. With 3 searches, it finds only one of them and answers with full confidence. A benchmark that tests the agent at only one budget will not see this difference.
 
-The central question of TRACE is: *how reliable are retrieval agents at the budgets at which they are actually deployed, and how should the IR community measure it?* We bring together perspectives from IR, NLP, machine learning, and AI safety, from academia and industry, and from researchers at every career stage, around five questions:
+ReliableIR studies how retrieval cost, evidence quality, and answer reliability relate to each other. Cost can mean retrieval calls, tokens, latency, or money. We bring together researchers and practitioners from information retrieval, NLP, machine learning, and AI safety around five questions:
 
-- **Reliability at deployed budgets**: How far are current retrieval agents from being reliable at the budgets used in deployment?
-- **Evidence and abstention**: How should agents reason over evidence that is incomplete, conflicting, or adversarial, and when should they abstain?
-- **Agent-specific failures**: Which failures (prompt injection through retrieved content, corpus poisoning, reward hacking, overconfident synthesis) are specific to agents that retrieve, and which are inherited from the underlying models?
-- **Allocating effort**: How should retrieval and reasoning effort be allocated, and when should an agent stop searching, given a cost–quality–risk trade-off?
-- **Measurement**: What test collections, metrics, and judging protocols, including LLM-based judges, can measure calibration and abstention as a function of budget, reproducibly?
+1. How does the reliability of a retrieval agent change with the budget it has?
+2. How should agents handle incomplete, contradictory, or adversarial evidence, and when should they decline to answer?
+3. How can evaluation separate retrieval errors from errors in choosing evidence and generating the answer?
+4. How should agents divide effort between searching and reasoning, and when should they stop searching?
+5. Which test collections, metrics, and human or automated judging methods can measure these behaviors consistently?
 
-TRACE is not a workshop on agent capabilities in general; it concerns the trustworthiness of retrieval agents as a function of evidence quality and cost.
+The workshop is about agents that retrieve information, not about agent capabilities in general.
 
-## The Failure Clinic
+## Program
 
-The half-day program is built around a hands-on **Failure Clinic**. Before the workshop, presenters and registered participants contribute *failure traces*: the question, the agent's actions and retrieved evidence, the incorrect output, and a possible reason for the failure. The organizers select representative traces to build a draft taxonomy. During the session, participants work in small groups of 6 to 8 people. An organizer or program committee member leads each group. Groups classify the traces against a draft taxonomy, propose revisions, and identify failures that current metrics would not detect. The principal outputs are a **shared taxonomy of agentic retrieval failures** and a public **list of open evaluation problems**, to be summarized in a report to *SIGIR Forum*.
+The half-day program has two invited talks (one academic, one industry), four contributed talks, a poster session, a panel, and an open research discussion. After the workshop, we will write a report for *SIGIR Forum* that summarizes the discussions, the open research questions, and our recommendations for future evaluation. See the [schedule]({{ site.baseurl }}/schedule) for details.
 
-{% include fig_clinic.html %}
+## How ReliableIR Differs
+
+AgentSearch (SIGIR 2026) is about finding and ranking AI agents; ReliableIR is about agents that do retrieval. ReNeuIR covers the efficiency of neural retrieval, and Gen-IR and LLM4Eval cover generative retrieval and LLM-based evaluation more broadly. Our focus is narrower: evaluating retrieval agents at different budgets, especially when the evidence is incomplete or conflicting.
 
 ## Speakers & Panelists
 <div class="profile-section">
@@ -57,7 +59,7 @@ The half-day program is built around a hands-on **Failure Clinic**. Before the w
 
 See the [call for papers]({{ site.baseurl }}/cfp) for full submission details.
 
-TRACE is {% if site.edition.status == "proposal" %}proposed as {% endif %}an in-person, {{ site.edition.format }} workshop at [{{ site.edition.conference }}]({{ site.edition.conference_url }}), {{ site.edition.location }}.
+ReliableIR is {% if site.edition.status == "proposal" %}proposed as {% endif %}an in-person, {{ site.edition.format }} workshop at [{{ site.edition.conference }}]({{ site.edition.conference_url }}), {{ site.edition.location }}.
 
 {% if site.data.past_editions.size > 0 %}
 ## Past Editions

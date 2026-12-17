@@ -1,11 +1,11 @@
-# Maintaining the TRACE website
+# Maintaining the ReliableIR website
 
 ## How the sites are organized
 
-| Repository (GitHub org `trace-workshop`) | URL | Purpose |
+| Repository (GitHub org `ReliableIR`) | URL | Purpose |
 |---|---|---|
-| `trace-workshop.github.io` (this one) | https://trace-workshop.github.io/ | The latest edition, always at the root |
-| `sigir2027`, `sigir2028`, ... | https://trace-workshop.github.io/sigirYYYY | Archive of each past edition |
+| `ReliableIR.github.io` (this one) | https://reliableir.github.io/ | The latest edition, always at the root |
+| `sigir2027`, `sigir2028`, ... | https://reliableir.github.io/sigirYYYY | Archive of each past edition |
 
 The root always shows the current year, so links you share keep working. When a new year starts, the outgoing edition is copied to its own archive repository, so its pages, papers, and speakers stay online unchanged.
 
@@ -46,7 +46,7 @@ and call for papers:
    This does two things:
    - **Archive:** copies the current site to `../sigir2027`, with base URL `/sigir2027` and status `past`.
    - **Reset in place:** rewrites this repository for 2028. The edition number goes up by one, every date becomes `TBD`, the status becomes `proposal`, 2027 is added to Past Editions, and speakers, PC, accepted papers, and news are emptied.
-3. Create the repository `trace-workshop/sigir2027`, push `../sigir2027` to it, and enable Pages (see README.md). Check that https://trace-workshop.github.io/sigir2027/ loads.
+3. Create the repository `ReliableIR/sigir2027`, push `../sigir2027` to it, and enable Pages (see README.md). Check that https://reliableir.github.io/sigir2027/ loads.
 4. In this repository, fill in the EDITION SETTINGS block of `_config.yml`: location, date, timezone, key dates, conference URL, decision date.
 5. Update `_data/organizers.yml` and photos, `_data/committee.yml`, `_data/schedule.yml`.
 6. Revise the theme text in `index.md` and `cfp.md`.

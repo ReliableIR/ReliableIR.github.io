@@ -69,39 +69,6 @@
   .tf-budgets { margin-bottom: 8px; }
 }
 
-.tc {
-  --ink: #2B2B2B; --ink2: #5C5C5C; --line: #D9DDE1; --accent: #2A6F97; --tint: #E3EEF5;
-  margin: 8px 0 30px;
-  padding: 22px 24px 24px;
-  background: #FCFDFD;
-  border: 1px solid #EBEEF0;
-  border-radius: 10px;
-  color: var(--ink);
-  font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-.tc-phases, .tc-steps { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 22px; }
-.tc-phases span { font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--ink2); padding-bottom: 6px; border-bottom: 2px solid var(--line); }
-.tc-phases .during { grid-column: 2 / 4; border-color: var(--accent); }
-.tc-steps { list-style: none; padding: 0; margin: 14px 0 0; }
-.tc-step { position: relative; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid var(--accent); border-radius: 8px; padding: 12px 14px 14px; background: #fff; }
-.tc-step:first-child { border-color: var(--line); }
-.tc-step:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 50%; width: 8px; height: 8px; border-top: 2px solid #8A8A8A; border-right: 2px solid #8A8A8A; transform: translateY(-50%) rotate(45deg); }
-.tc-num { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; line-height: 24px; text-align: center; }
-.tc-icon { position: absolute; top: 10px; right: 12px; }
-.tc-step strong { font-size: 15px; line-height: 1.3; margin-top: 4px; }
-.tc-desc { font-size: 13.5px; line-height: 1.4; color: var(--ink2); }
-.tc-out { background: var(--tint); }
-.tc-out .tc-output { font-size: 15px; font-weight: 700; margin-top: 2px; }
-.tc-out .tc-desc { margin-top: 4px; }
-
-@media (max-width: 767px) {
-  .tc { padding: 16px 14px 18px; }
-  .tc-phases { display: none; }
-  .tc-steps { grid-template-columns: 1fr; row-gap: 22px; margin-top: 0; }
-  .tc-step[data-phase]::before { content: attr(data-phase); font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--ink2); margin: -2px 0 4px; }
-  .tc-step:not(:last-child)::after { right: auto; left: 24px; top: auto; bottom: -15px; transform: rotate(135deg); }
-}
-
 @media (min-width: 1200px) {
   .tf { width: 962px; max-width: none; margin-left: calc(50% - 481px); }
 }

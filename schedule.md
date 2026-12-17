@@ -3,7 +3,7 @@
 
 # Schedule
 
-Below is a **tentative** schedule for the {{ site.edition.format }} workshop on {{ site.edition.date }}. About half of the program is spent in discussion rather than listening.
+Below is a **tentative** schedule for the {{ site.edition.format }} workshop on {{ site.edition.date }}.
 
 <table class="table schedule-table">
   <caption>All times are in {{ site.edition.timezone_label }}</caption>
@@ -12,4 +12,6 @@ Below is a **tentative** schedule for the {{ site.edition.format }} workshop on 
   {% endfor %}
 </table>
 
-The panel takes the strongest disagreements surfaced in the Failure Clinic as its opening questions and reserves half of its time for the audience. Keynotes and the panel will be recorded and posted online, subject to available equipment and speaker consent.
+The panel asks how retrieval agents should be evaluated under real limits on cost and computation, whether benchmarks should report results at several budgets, and how to tell when an agent has enough evidence or should decline to answer. At least half of the panel is reserved for audience questions.
+
+In the open research discussion, an organizer leads a conversation on the questions raised during the day. Attendees can point out limits of current evaluation methods, suggest new test collections, and find collaborators. No preparation is needed.
